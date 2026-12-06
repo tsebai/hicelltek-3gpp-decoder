@@ -41,7 +41,7 @@ Only **successful decodes** (`HTTP 200` with `status: "ok"`) decrement quota cou
 | **72h Incident Pass** | EUR 15 one-time | 50 frames | 100 max over 72h | Not included | None (`1 req/s`) | Non-renewing 72h browser single-frame |
 | **Pro** | EUR 39/mo or EUR 390/yr | 500 frames | 5,000 / 30d | Up to 100 frames (256 KB) | 1 private key (`3 req/s`) | Web, REST API & batch |
 | **Business API** | EUR 129/mo or EUR 1,290/yr | 2,500 frames | 25,000 / 30d | Up to 500 frames (1 MB) | Up to 3 private keys (`10 req/s`) | Web, REST API & batch |
-| **Enterprise & HiCellTek Analyzer** | Custom quote | Contractual | Contractual | Full campaign post-processing | Dedicated + SLA | > 25,000/30d, `.hlog` / `.pcap` in HiCellTek Analyzer, or on-premise L3 SDK |
+| **Enterprise, OEM / L3 SDK & HiCellTek Analyzer** | Custom quote | Uncapped local (OEM/SDK) · Dedicated Cloud | Unmetered local (OEM/SDK) · Dedicated Cloud | Local L3 SDK or HiCellTek Analyzer | Embedded SDK / Dedicated API + SLA | OEM / on-premise L3 SDK (never metered by frame count), > 25,000/30d Cloud API, or `.hlog` / `.pcap` in HiCellTek Analyzer |
 
 The Free tier and the `72h Incident Pass` are strictly limited to interactive single-frame browser use; they are not API licences and must not be scripted or used to bypass paid API controls. Full drive-test campaign post-processing (`.hlog`, `.pcap`, synchronized RF + L3 + VoLTE KPIs) is handled by [HiCellTek Analyzer](https://hicelltek.com/en/pricing/).
 
