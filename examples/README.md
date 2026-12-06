@@ -1,24 +1,30 @@
 # Public examples
 
-The examples in this directory are small, non-customer inputs intended to demonstrate the expected decoder context. They are not extracted from private HiCellTek repositories, production logs or customer captures.
+The examples in this directory are small, synthetic inputs intended to demonstrate the expected decoder context and input cleaning behaviour. They are not extracted from private HiCellTek repositories, production logs or customer captures.
 
-## 5GMM Registration Reject
+## 1. 5GMM Registration Reject (raw hex or Wireshark hex dump)
 
-Hexadecimal PDU:
+Clean hexadecimal PDU:
 
 ```text
 7e00441b
+```
+
+Pasted directly from a Wireshark hex pane (automatically sanitized by the browser UI to `7e00441b`):
+
+```text
+0000   7e 00 44 1b
 ```
 
 Expected context:
 
 | Field | Value |
 | --- | --- |
-| Technology | 5G NR / 5GS |
-| Protocol | NAS |
+| Technology | 5G NR / 5GS (`5G`) |
+| Protocol | `NAS` |
 | Security context | Plain 5GMM message |
-| Message | Registration Reject |
-| 5GMM cause | 27, N1 mode not allowed |
+| Message | `Registration reject` |
+| 5GMM cause | `27` (`N1 mode not allowed`) |
 
 Byte outline:
 
@@ -27,12 +33,30 @@ Byte outline:
 | `7e` | 5G mobility management extended protocol discriminator |
 | `00` | Plain NAS security header context |
 | `44` | Registration Reject message type |
-| `1b` | Cause value 27, N1 mode not allowed |
+| `1b` | Cause value 27, `N1 mode not allowed` |
 
-Open the [HiCellTek online decoder](https://hicelltek.com/en/decoder/), select the 5G NAS workflow and paste the PDU.
+Open the [HiCellTek online decoder](https://hicelltek.com/en/decoder/), select `5G` -> `NAS` and paste either form above.
+
+## 2. Programmatic REST API call (`Pro` and `Business API`)
+
+Subscribers on the `Pro` (`EUR 39/mo`) and `Business API` (`EUR 129/mo`) plans can call `POST /api/decode` directly from CI pipelines or diagnostic scripts:
+
+```bash
+curl -sS -X POST "https://decoder.hicelltek.com/api/decode" \
+  -H "Authorization: Bearer $HICELLTEK_DECODER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "hex": "7e00441b",
+    "technology": "5G",
+    "protocol": "NAS",
+    "release": "auto"
+  }'
+```
+
+Full request/response schemas and batch payload limits (`100` frames / `256 KB` on `Pro`, `500` frames / `1 MB` on `Business API`) are specified in [decoder-public-v1.openapi.json](https://hicelltek.com/openapi/decoder-public-v1.openapi.json).
 
 ## Interpretation boundary
 
-The message confirms the reject cause carried by this PDU. It does not, by itself, identify the full operational root cause. A complete investigation should correlate the result with the preceding registration exchange, serving-cell conditions, subscriber context and core-network evidence.
+A decoded message confirms the fields signalled inside that single PDU. It does not, by itself, identify the full operational root cause. Complete field investigations should correlate Layer 3 signalling with serving/neighbour RF conditions, preceding procedures and core-network evidence (for example in [HiCellTek Analyzer](https://hicelltek.com/en/drive-test-tool-android/)).
 
 Do not publish customer payloads, subscriber identifiers, security material or proprietary captures as examples.
