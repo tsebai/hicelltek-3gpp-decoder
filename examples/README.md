@@ -37,7 +37,26 @@ Byte outline:
 
 Open the [HiCellTek online decoder](https://hicelltek.com/en/decoder/), select `5G` -> `NAS` and paste either form above.
 
-## 2. Programmatic REST API call (`Pro` and `Business API`)
+## 2. 5G NR RRC: RRCSetup on DL-CCCH (explicit 3GPP Release)
+
+Hexadecimal PDU:
+
+```text
+284000100000
+```
+
+Expected context:
+
+| Field | Value |
+| --- | --- |
+| Technology | `5G` (`NR (5G)`) |
+| Protocol | `RRC` |
+| Channel | `DL_CCCH` (`DL-CCCH-Message`) |
+| 3GPP Release | `Rel-18` (explicit `15`..`19`) |
+| Direction | `DL` |
+| Message | `RRCSetup` |
+
+## 3. Programmatic REST API call (`Pro` and `Business API`)
 
 Subscribers on the `Pro` (`EUR 39/mo`) and `Business API` (`EUR 129/mo`) plans can call `POST /api/decode` directly from CI pipelines or diagnostic scripts:
 

@@ -1,17 +1,17 @@
 # Supported protocol scope
 
-HiCellTek provides browser-based and REST API decoding for supported RRC and NAS structures across four mobile-network generations. The current public scope extends from earlier 3GPP releases through Release 19.
+HiCellTek provides browser-based and REST API decoding for supported RRC and NAS structures across four mobile-network generations. The active runtime catalog (`GET https://decoder.hicelltek.com/api/capabilities`) publishes **132 verified 3GPP capabilities** (`128` RRC/RR interfaces + `4` NAS protocol families) extending from earlier 3GPP releases through Release 19 inclusive.
 
-## Compatibility overview
+## Compatibility overview (132 capabilities)
 
-| Generation | RRC scope | NAS scope | Primary public reference |
-| --- | --- | --- | --- |
-| GSM / GERAN | Supported RR structures (including `L2 Pseudo-Length` handling on `BCCH` / `CCCH` / `PCH` / `AGCH`) | MM, GMM and SM supported structures | TS 44.018 and TS 24.008 |
-| UMTS / UTRA | Supported structures (`auto` and strict Releases 12 to 19) | MM, GMM and SM supported structures | TS 25.331 and TS 24.008 |
-| LTE / E-UTRA | Supported structures (`auto` and strict Releases 12 to 19, including NB-IoT channels) | EPS EMM and ESM supported structures | TS 36.331 and TS 24.301 |
-| 5G NR / NG-RAN | Supported OTA channels and standalone IE types (`auto` and strict Releases 15 to 19) | 5GMM and 5GSM supported structures | TS 38.331 and TS 24.501 |
+| Generation | RRC / RR interfaces | NAS families | RRC scope | NAS scope | Primary public reference |
+| --- | ---: | ---: | --- | --- | --- |
+| GSM / GERAN (`2G`) | `7` | `1` | GSM RR logical channels (`BCCH`, `CCCH`, `SDCCH`, `FACCH`, `SACCH`, `AGCH`, `PCH`, including `L2 Pseudo-Length` handling) | MM, CC, SMS, SS, GMM and SM (`Auto`) | TS 44.018 and TS 24.008 |
+| UMTS / UTRA (`3G`) | `32` | `1` | `10` OTA logical channels, `21` MIB/SIB1..SIB19/SB blocks and `INTERRAT_HANDOVER_INFO` (Releases 12 to 19) | MM, CC, SMS, SS, GMM and SM (`Auto`) | TS 25.331 and TS 24.008 |
+| LTE / E-UTRA (`4G`) | `39` | `1` | `9` OTA logical channels, `3` inter-node handover, `2` EN-DC/SCG, `2` UE capabilities, `1` LTE-M (`BCCH_DL_SCH_BR`), `13` NB-IoT FDD, `2` NB-IoT TDD (`BCCH_BCH_TDD_NB`, `TDD_UE_CAPABILITY_NB_R15`), `1` SC-PTM (`SC_MCCH_R13`), `2` eMBMS (`BCCH_BCH_MBMS`, `BCCH_DL_SCH_MBMS`), `2` Sidelink ProSe and `2` C-V2X (`SBCCH_SL_BCH_V2X_R14`, `SL_V2X_PRECONFIGURATION_R14`) (Releases 12 to 19) | EPS EMM and ESM (`Auto`) | TS 36.331 and TS 24.301 |
+| 5G NR / NG-RAN (`5G`) | `50` | `1` | `9` NR OTA logical channels, `13` MIB/SIB1..SIB21 entry points, `19` standalone RRC message roots (`RRCSETUP`, `RRCSETUPCOMPLETE`, `RRCREJECT`, `RRCRELEASE`, `RRCRECONFIGURATION`, `RRCRECONFIGURATIONCOMPLETE`, `RRCREESTABLISHMENT`, `RRCREESTABLISHMENTCOMPLETE`, `RRCRESUME`, `RRCRESUMECOMPLETE`, `SECURITYMODECOMMAND`, `SECURITYMODECOMPLETE`, `SECURITYMODEFAILURE`, `ULINFOTRANSFER`, `DLINFOTRANSFER`, `MEASUREMENTREPORT`, `COUNTERCHECK`, `MOBILITYFROMNRCOMMAND`, `MEASRESULTSCG_FAILURE`), `2` configuration containers (`CELLGROUPCONFIG`, `RADIOBEARERCONFIG`) and `7` UE capability containers (Releases 15 to 19) | 5GMM and 5GSM (`Auto`) | TS 38.331 and TS 24.501 |
 
-Live machine-readable channel and release matrices can be queried via `GET https://decoder.hicelltek.com/api/capabilities`.
+Live machine-readable channel and release matrices can be queried via `GET https://decoder.hicelltek.com/api/capabilities` and browsed at [hicelltek.com/en/decoder/validation/](https://hicelltek.com/en/decoder/validation/).
 
 ## Official specifications
 
@@ -30,8 +30,8 @@ RRC payloads encoded with UPER are not self-describing. A valid decoding request
 1. The hexadecimal Layer 3 PDU without outer capture-file or baseband transport headers (PCAP, PCAPNG, GSMTAP v2 or diagnostic headers must be stripped before submission).
 2. The radio technology (`2G`, `3G`, `4G`, `5G`).
 3. Protocol selection (`RRC` or `NAS`).
-4. The exact logical channel (for example `DL_DCCH`, `UL_DCCH`, `BCCH_DL_SCH`, `BCCH_BCH`) **or** the standalone ASN.1 IE type (such as `RRCRECONFIGURATION` or `UE_MRDC_CAPABILITY`) when decoding an un-enveloped IE rather than a logical-channel PDU.
-5. Optional explicit 3GPP release (`12`..`19`) when strict schema validation against a single release is required instead of `auto`.
+4. For `RRC`, the logical channel (for example `DL_DCCH`, `UL_DCCH`, `BCCH_DL_SCH`, `BCCH_BCH`) **or** the standalone ASN.1 root entry point (such as `RRCSETUP`, `RRCRECONFIGURATION`, `SBCCH_SL_BCH_V2X_R14` or `UE_MRDC_CAPABILITY`). Canonical names, hyphenated variants (`DL-DCCH`) and ASN.1 root types (`RRCSetup`, `SBCCH-SL-BCH-Message-V2X-r14`) are accepted. For `NAS`, `channel` must be omitted or `null`.
+5. For `3G`, `4G` and `5G` `RRC`, the explicit 3GPP Release (`12`..`19` or `15`..`19`) in the interactive browser UI (or explicit integer / `"auto"` via REST API). For `NAS` and `2G` GSM RR, `release` must always be `"auto"`.
 
 When a frame fails 3GPP validation because of a channel/direction mismatch, standalone IE vs channel-PDU confusion, release extension mismatch or unstripped capture header, the service returns structured diagnostic fields (`error`, `reason`, `diagnostic`, `reference`, `suggested_context`) so the engineer can switch directly to the matching grammar without consuming quota.
 

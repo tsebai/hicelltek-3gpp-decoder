@@ -1,16 +1,17 @@
 # HiCellTek Online 3GPP RRC & NAS Decoder
 
-[Open the HiCellTek 3GPP Decoder](https://hicelltek.com/en/decoder/) · [Pricing & Plans](https://hicelltek.com/en/decoder/pricing/) · [API Docs](https://hicelltek.com/en/api/decoder/) · [OpenAPI 3.1 Contract (`v1.2.0`)](https://hicelltek.com/openapi/decoder-public-v1.openapi.json)
+[Open the HiCellTek 3GPP Decoder](https://hicelltek.com/en/decoder/) · [Compatibility Matrix (132 Capabilities)](https://hicelltek.com/en/decoder/validation/) · [Pricing & Plans](https://hicelltek.com/en/decoder/pricing/) · [API Docs](https://hicelltek.com/en/api/decoder/) · [OpenAPI 3.1 Contract (`v1.2.0`)](https://hicelltek.com/openapi/decoder-public-v1.openapi.json)
 
-HiCellTek provides an online and REST API decoder for Layer 3 protocol data units (PDUs) from GSM, UMTS, LTE and 5G NR networks. It covers supported RRC and NAS structures from earlier 3GPP releases through Release 19.
+HiCellTek provides an online and REST API decoder for Layer 3 protocol data units (PDUs) from GSM, UMTS, LTE and 5G NR networks. It covers **132 verified 3GPP capabilities** (`128` RRC/RR interfaces + `4` NAS families) from earlier 3GPP releases through Release 19 inclusive.
 
 The decoding engine is proprietary. This repository contains public documentation, contract references and examples only.
 
 ## What the online decoder provides
 
-- GSM, UMTS, LTE and 5G NR workflows across RRC and NAS
-- Supported structures through 3GPP Release 19 (`auto` or strict explicit release selection via `/api/capabilities`)
-- Automatic browser hex sanitization (strips spaces, line breaks, `0x` prefixes, Wireshark `0000:` byte offsets and timestamps before submission)
+- **132 runtime-published 3GPP capabilities** (`GET https://decoder.hicelltek.com/api/capabilities`): `128` RRC/RR interfaces (`2G`: 7, `3G`: 32, `4G`: 39 including LTE-M, NB-IoT FDD/TDD, SC-PTM, eMBMS, Sidelink ProSe & C-V2X, `5G`: 50 including 19 standalone RRC PDU roots) + `4` NAS families (`2G`, `3G`, `4G`, `5G`)
+- Supported structures through 3GPP Release 19 (explicit 3GPP Release selection in the web UI for `3G`/`4G`/`5G` UPER RRC, `auto` on `NAS` and `2G` GSM RR; `auto` or explicit release via REST API)
+- Flexible channel resolution accepting canonical names (`DL_DCCH`, `SBCCH_SL_BCH_V2X_R14`), hyphenated variants (`DL-DCCH`) and ASN.1 root types (`RRCSetup`, `SBCCH-SL-BCH-Message-V2X-r14`)
+- Automatic browser hex sanitization (strips spaces, line breaks, `0x` prefixes, Wireshark `0000:` byte offsets, timestamps and Base64 wrappers before submission)
 - Exact 3GPP diagnostic feedback on rejected frames (`DECODE_FAILED`, `UNSUPPORTED_CHANNEL`, `UNSUPPORTED_RELEASE`, `AMBIGUOUS_DECODE`) with `suggested_context` when a standalone IE/SDU or NAS PDU is submitted under the wrong logical channel
 - Tree, raw and table views
 - XER export as `.xml` or `.txt`; JSON when supplied by the API
@@ -26,7 +27,7 @@ RRC UPER data is not self-describing. Accurate decoding depends on the radio tec
 1. Paste the hexadecimal PDU (raw hex or copied Wireshark hex dump).
 2. Select GSM, UMTS, LTE or 5G NR.
 3. Select RRC or NAS.
-4. Select the logical channel (or standalone IE type) and optional 3GPP release.
+4. For RRC, select the logical channel (or standalone ASN.1 root entry point) and the 3GPP Release matching the capture (`Rel-12`..`Rel-19` on UMTS/LTE, `Rel-15`..`Rel-19` on 5G NR; `NAS` and `2G` GSM RR use `Auto`).
 5. Decode and inspect the result in Tree, Raw or Table view.
 
 Try it at [hicelltek.com/en/decoder/](https://hicelltek.com/en/decoder/).
