@@ -1,21 +1,21 @@
 # HiCellTek Online 3GPP RRC & NAS Decoder
 
-[Open the HiCellTek 3GPP Decoder](https://hicelltek.com/en/decoder/) · [Compatibility Matrix (132 Capabilities)](https://hicelltek.com/en/decoder/validation/) · [Pricing & Plans](https://hicelltek.com/en/decoder/pricing/) · [API Docs](https://hicelltek.com/en/api/decoder/) · [OpenAPI 3.1 Contract (`v1.2.0`)](https://hicelltek.com/openapi/decoder-public-v1.openapi.json)
+[Open the HiCellTek 3GPP Decoder](https://hicelltek.com/en/decoder/) · [Compatibility Matrix (140 Capabilities)](https://hicelltek.com/en/decoder/validation/) · [Pricing & Plans](https://hicelltek.com/en/decoder/pricing/) · [API Docs](https://hicelltek.com/en/api/decoder/) · [OpenAPI 3.1 Contract (`v1.2.0`)](https://hicelltek.com/openapi/decoder-public-v1.openapi.json)
 
-HiCellTek provides an online and REST API decoder for Layer 3 protocol data units (PDUs) from GSM, UMTS, LTE and 5G NR networks. It covers **132 verified 3GPP capabilities** (`128` RRC/RR interfaces + `4` NAS families) from earlier 3GPP releases through Release 19 inclusive.
+HiCellTek provides an online and REST API decoder for Layer 3 protocol data units (PDUs) from GSM, UMTS, LTE and 5G NR networks. It covers **140 verified 3GPP capabilities** (`136` RRC/RR interfaces + `4` NAS families) from earlier 3GPP releases through Release 19 inclusive.
 
 The decoding engine is proprietary. This repository contains public documentation, contract references and examples only.
 
 ## What the online decoder provides
 
-- **132 runtime-published 3GPP capabilities** (`GET https://decoder.hicelltek.com/api/capabilities`): `128` RRC/RR interfaces (`2G`: 7, `3G`: 32, `4G`: 39 including LTE-M, NB-IoT FDD/TDD, SC-PTM, eMBMS, Sidelink ProSe & C-V2X, `5G`: 50 including 19 standalone RRC PDU roots) + `4` NAS families (`2G`, `3G`, `4G`, `5G`)
+- **140 runtime-published 3GPP capabilities** (`GET https://decoder.hicelltek.com/api/capabilities`): `136` RRC/RR interfaces (`2G`: 7, `3G`: 32, `4G`: 39 including LTE-M, NB-IoT FDD/TDD, SC-PTM, eMBMS, Sidelink ProSe & C-V2X, `5G`: 58 including 19 standalone RRC PDU roots and all 8 `3GPP TS 38.331 §11.2.2` inter-node / EN-DC root messages) + `4` NAS families (`2G`, `3G`, `4G`, `5G`)
 - Supported structures through 3GPP Release 19 (explicit 3GPP Release selection in the web UI for `3G`/`4G`/`5G` UPER RRC, `auto` on `NAS` and `2G` GSM RR; `auto` or explicit release via REST API)
-- Flexible channel resolution accepting canonical names (`DL_DCCH`, `SBCCH_SL_BCH_V2X_R14`), hyphenated variants (`DL-DCCH`) and ASN.1 root types (`RRCSetup`, `SBCCH-SL-BCH-Message-V2X-r14`)
+- Flexible channel resolution accepting canonical names (`DL_DCCH`, `CG_CONFIG`, `SBCCH_SL_BCH_V2X_R14`), `Auto` unconstrained channel detection (`channel: null`), hyphenated/EN-DC aliases (`DL-DCCH`, `SCG_CONFIG`, `SCG_CONFIG_INFO`) and ASN.1 root types (`RRCSetup`, `CG-Config`, `CG-ConfigInfo`, `HandoverPreparationInformation`)
 - Automatic browser hex sanitization (strips spaces, line breaks, `0x` prefixes, Wireshark `0000:` byte offsets, timestamps and Base64 wrappers before submission)
-- Exact 3GPP diagnostic feedback on rejected frames (`DECODE_FAILED`, `UNSUPPORTED_CHANNEL`, `UNSUPPORTED_RELEASE`, `AMBIGUOUS_DECODE`) with `suggested_context` when a standalone IE/SDU or NAS PDU is submitted under the wrong logical channel
+- Exact 3GPP diagnostic feedback on rejected frames (`DECODE_FAILED`, `UNSUPPORTED_CHANNEL`, `UNSUPPORTED_RELEASE`, `AMBIGUOUS_DECODE`) with 1-click `suggested_context` switching when a standalone IE/SDU, inter-node container or NAS PDU is submitted under the wrong logical channel
 - Tree, raw and table views
 - XER export as `.xml` or `.txt`; JSON when supplied by the API
-- Expansion of supported LTE containers carrying nested NR configuration (such as EN-DC `nr-SecondaryCellGroupConfig-r15`)
+- Recursive `contained_decodes` expansion of nested ASN.1 containers across LTE and 5G NR (including `CG-Config`, `CG-ConfigInfo`, `HandoverCommand`, `HandoverPreparationInformation`, `UERadioAccessCapabilityInformation` -> `UE-CapabilityRAT-ContainerList` -> `UE-NR-Capability` / `UE-MRDC-Capability` / `UE-EUTRA-Capability`, and LTE EN-DC `nr-SecondaryCellGroupConfig-r15`)
 - 3 free successful single-frame RRC and NAS decodes every rolling 24 hours per IP without signup
 - Non-renewing `72h Incident Pass` (EUR 15 one-time) for urgent browser troubleshooting, plus `Pro` and `Business API` plans for REST API and batch workflows
 - In-memory processing without retention of submitted payload bytes

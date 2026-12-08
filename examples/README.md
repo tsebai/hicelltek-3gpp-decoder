@@ -56,7 +56,26 @@ Expected context:
 | Direction | `DL` |
 | Message | `RRCSetup` |
 
-## 3. Programmatic REST API call (`Pro` and `Business API`)
+## 3. 5G NR EN-DC / Inter-Node: CG-Config with recursive nested containers
+
+Hexadecimal PDU (`3GPP TS 38.331 §11.2.2` `CG-Config`):
+
+```text
+18003020A00050050030804944745D30
+```
+
+Expected context:
+
+| Field | Value |
+| --- | --- |
+| Technology | `5G` (`NR (5G)`) |
+| Protocol | `RRC` |
+| Channel | `CG_CONFIG` (`CG-Config`, alias `SCG_CONFIG`) |
+| 3GPP Release | `Rel-18` (explicit `15`..`19`) |
+| Direction | `Auto` (`DL` or `UL` also accepted on `BOTH` containers) |
+| Nested `contained_decodes` | `scg-CellGroupConfig` (`RRCReconfiguration`) + `scg-RB-Config` (`RadioBearerConfig`) |
+
+## 4. Programmatic REST API call (`Pro` and `Business API`)
 
 Subscribers on the `Pro` (`EUR 39/mo`) and `Business API` (`EUR 129/mo`) plans can call `POST /api/decode` directly from CI pipelines or diagnostic scripts:
 
