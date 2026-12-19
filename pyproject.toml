@@ -42,11 +42,11 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://hicelltek.com/en/asn1-decoder/"
-"Online ASN.1 UPER Parser (EN)" = "https://hicelltek.com/en/asn1-decoder/"
-"Decodeur ASN.1 UPER en ligne (FR)" = "https://hicelltek.com/decodeur-asn1-uper/"
-"3GPP Rel-19 RRC & NAS Decoder" = "https://hicelltek.com/en/decoder/"
-"API Keys & 30-Day Pro Pass" = "https://hicelltek.com/en/decoder/pricing/"
-"UPER vs X.509 BER/DER Guide" = "https://hicelltek.com/en/blog/asn1-uper-vs-ber-der-parser-decode-3gpp-hex-online/"
+"ASN.1 UPER Parser (EN)" = "https://hicelltek.com/en/asn1-decoder/"
+"Decodeur ASN.1 UPER (FR)" = "https://hicelltek.com/decodeur-asn1-uper/"
+"3GPP RRC & NAS Decoder" = "https://hicelltek.com/en/decoder/"
+"API Keys & Pro Pass" = "https://hicelltek.com/en/decoder/pricing/"
+"UPER vs BER/DER Guide" = "https://hicelltek.com/en/blog/asn1-uper-vs-ber-der-parser-decode-3gpp-hex-online/"
 Repository = "https://github.com/tsebai/hicelltek-3gpp-decoder"
 "OpenAPI 3.1 Contract" = "https://hicelltek.com/openapi/decoder-public-v1.openapi.json"
 
