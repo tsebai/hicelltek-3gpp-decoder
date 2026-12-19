@@ -1,6 +1,6 @@
-# HiCellTek Online 3GPP RRC & NAS Decoder
+# HiCellTek Online 3GPP RRC, NAS & ASN.1 UPER Decoder
 
-**[English](README.md)** · **[简体中文 (Chinese)](README.zh-CN.md)** · [Open the HiCellTek 3GPP Decoder](https://hicelltek.com/en/decoder/) · [中文在线解码器](https://hicelltek.com/zh/decoder/) · [Compatibility Matrix (140 Capabilities)](https://hicelltek.com/en/decoder/validation/) · [Pricing & Plans](https://hicelltek.com/en/decoder/pricing/) · [API Docs](https://hicelltek.com/en/api/decoder/) · [OpenAPI 3.1 Contract (`v1.2.0`)](https://hicelltek.com/openapi/decoder-public-v1.openapi.json)
+**[English](README.md)** · **[简体中文 (Chinese)](README.zh-CN.md)** · [Online ASN.1 Decoder & UPER Parser](https://hicelltek.com/en/asn1-decoder/) · [Décodeur ASN.1 & Parseur UPER (FR)](https://hicelltek.com/decodeur-asn1-uper/) · [3GPP RRC/NAS Hub](https://hicelltek.com/en/decoder/) · [中文在线解码器](https://hicelltek.com/zh/decoder/) · [Compatibility Matrix (140 Capabilities)](https://hicelltek.com/en/decoder/validation/) · [Pricing & Plans](https://hicelltek.com/en/decoder/pricing/) · [OpenAPI 3.1 Contract (`v1.2.0`)](https://hicelltek.com/openapi/decoder-public-v1.openapi.json)
 
 HiCellTek provides an online and REST API decoder for Layer 3 protocol data units (PDUs) from GSM, UMTS, LTE and 5G NR networks. It covers **140 verified 3GPP capabilities** (`136` RRC/RR interfaces + `4` NAS families) from earlier 3GPP releases through Release 19 inclusive.
 
@@ -55,6 +55,26 @@ Machine-readable endpoints and schemas are published in [decoder-public-v1.opena
 - `POST https://decoder.hicelltek.com/api/decode`: authenticated single-frame RRC/NAS decoding (`Authorization: Bearer <API_KEY>`)
 - `POST https://decoder.hicelltek.com/api/decode/batch`: authenticated multi-frame batch decoding (`100` frames / `256 KB` on Pro, `500` frames / `1 MB` on Business API)
 
+### Zero-dependency Python ASN.1 UPER & 3GPP CLI (`asn1-uper-3gpp-cli.py`)
+
+This repository includes [`asn1-uper-3gpp-cli.py`](asn1-uper-3gpp-cli.py), a pure-stdlib Python 3 CLI for inspecting the 140 pre-compiled 3GPP ASN.1 UPER / NAS interfaces, triaging hex buffers (separating ITU-T X.690 `30 82...` X.509 BER/DER certificates from 3GPP NAS TLV and RRC UPER bitstreams), generating 1-click `#share=` browser permalinks, and running single-frame or 100-frame CSV batch decodes in CI:
+
+```bash
+# 1. List all 58 pre-compiled 5G NR TS 38.331 ASN.1 UPER roots (no API key required)
+python asn1-uper-3gpp-cli.py --list-channels --tech 5G
+
+# 2. Classify a hex payload & generate a 1-click free browser URL on hicelltek.com/en/asn1-decoder/
+python asn1-uper-3gpp-cli.py --triage --tech 5G --channel CG_CONFIG_INFO \
+  10080C101400000000000000000000061009288E8BA6
+
+# 3. Authenticated terminal / CI decode with recursive nested OCTET STRING expansion
+export HICELLTEK_DECODER_API_KEY="<YOUR_PRO_KEY>"
+python asn1-uper-3gpp-cli.py --tech 5G --channel CG_CONFIG_INFO --release 19 \
+  10080C101400000000000000000000061009288E8BA6
+```
+
+Read our wire-level breakdown on why X.509 BER/DER parsers fail on cellular radio frames: [Why Generic BER/DER ASN.1 Parsers Fail on 3GPP Hex (And How to Parse ASN.1 UPER Online)](https://hicelltek.com/en/blog/asn1-uper-vs-ber-der-parser-decode-3gpp-hex-online/).
+
 ## Minimal 5G NAS example
 
 ```text
@@ -102,6 +122,9 @@ These results describe the cited corpus. They do not guarantee universal decodin
 
 ## Related resources
 
+- [HiCellTek Online ASN.1 Decoder & ASN.1 UPER Parser](https://hicelltek.com/en/asn1-decoder/)
+- [Décodeur ASN.1 en ligne & Parseur ASN.1 UPER (FR)](https://hicelltek.com/decodeur-asn1-uper/)
+- [Why Generic BER/DER ASN.1 Parsers Fail on 3GPP Hex](https://hicelltek.com/en/blog/asn1-uper-vs-ber-der-parser-decode-3gpp-hex-online/)
 - [HiCellTek Online 3GPP Decoder](https://hicelltek.com/en/decoder/)
 - [HiCellTek Decoder Pricing & Plans](https://hicelltek.com/en/decoder/pricing/)
 - [HiCellTek Decoder REST API](https://hicelltek.com/en/api/decoder/)
