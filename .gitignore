@@ -30,6 +30,9 @@ secrets/
 *.bin
 build/
 dist/
+*.egg-info/
+__pycache__/
+*.pyc
 
 # Editor and operating-system files
 .idea/

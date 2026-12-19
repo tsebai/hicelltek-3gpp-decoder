@@ -55,25 +55,27 @@ Machine-readable endpoints and schemas are published in [decoder-public-v1.opena
 - `POST https://decoder.hicelltek.com/api/decode`: authenticated single-frame RRC/NAS decoding (`Authorization: Bearer <API_KEY>`)
 - `POST https://decoder.hicelltek.com/api/decode/batch`: authenticated multi-frame batch decoding (`100` frames / `256 KB` on Pro, `500` frames / `1 MB` on Business API)
 
-### Zero-dependency Python ASN.1 UPER & 3GPP CLI (`asn1-uper-3gpp-cli.py`)
+### Zero-dependency Python ASN.1 UPER & 3GPP CLI (`pip install hicelltek-3gpp-decoder`)
 
-This repository includes [`asn1-uper-3gpp-cli.py`](asn1-uper-3gpp-cli.py), a pure-stdlib Python 3 CLI for inspecting the 140 pre-compiled 3GPP ASN.1 UPER / NAS interfaces, triaging hex buffers (separating ITU-T X.690 `30 82...` X.509 BER/DER certificates from 3GPP NAS TLV and RRC UPER bitstreams), generating 1-click `#share=` browser permalinks, and running single-frame or 100-frame CSV batch decodes in CI:
+Install from PyPI (or run [`asn1-uper-3gpp-cli.py`](asn1-uper-3gpp-cli.py) directly from this repository) for a pure-stdlib Python 3 CLI that lists all 140 pre-compiled 3GPP ASN.1 UPER / NAS interfaces, triages hex buffers (separating ITU-T X.690 `30 82...` X.509 BER/DER certificates from 3GPP NAS TLV and RRC UPER bitstreams), generates 1-click `#share=` browser permalinks, and runs single-frame or 100-frame CSV batch decodes in CI:
 
 ```bash
+pip install hicelltek-3gpp-decoder
+
 # 1. List all 58 pre-compiled 5G NR TS 38.331 ASN.1 UPER roots (no API key required)
-python asn1-uper-3gpp-cli.py --list-channels --tech 5G
+hicelltek-3gpp-decoder --list-channels --tech 5G
 
 # 2. Classify a hex payload & generate a 1-click free browser URL on hicelltek.com/en/asn1-decoder/
-python asn1-uper-3gpp-cli.py --triage --tech 5G --channel CG_CONFIG_INFO \
+hicelltek-3gpp-decoder --triage --tech 5G --channel CG_CONFIG_INFO \
   10080C101400000000000000000000061009288E8BA6
 
 # 3. Authenticated terminal / CI decode with recursive nested OCTET STRING expansion
 export HICELLTEK_DECODER_API_KEY="<YOUR_PRO_KEY>"
-python asn1-uper-3gpp-cli.py --tech 5G --channel CG_CONFIG_INFO --release 19 \
+hicelltek-3gpp-decoder --tech 5G --channel CG_CONFIG_INFO --release 19 \
   10080C101400000000000000000000061009288E8BA6
 ```
 
-Read our wire-level breakdown on why X.509 BER/DER parsers fail on cellular radio frames: [Why Generic BER/DER ASN.1 Parsers Fail on 3GPP Hex (And How to Parse ASN.1 UPER Online)](https://hicelltek.com/en/blog/asn1-uper-vs-ber-der-parser-decode-3gpp-hex-online/).
+See the step-by-step reproducible walk-through in [examples/5g-nr-uper-vs-x509-der.md](examples/5g-nr-uper-vs-x509-der.md), and read our wire-level breakdown on why X.509 BER/DER parsers fail on cellular radio frames: [Why Generic BER/DER ASN.1 Parsers Fail on 3GPP Hex (And How to Parse ASN.1 UPER Online)](https://hicelltek.com/en/blog/asn1-uper-vs-ber-der-parser-decode-3gpp-hex-online/).
 
 ## Minimal 5G NAS example
 

@@ -2,6 +2,8 @@
 
 The examples in this directory are small, synthetic inputs intended to demonstrate the expected decoder context and input cleaning behaviour. They are not extracted from private HiCellTek repositories, production logs or customer captures.
 
+- **Walk-through guide**: [5g-nr-uper-vs-x509-der.md](5g-nr-uper-vs-x509-der.md) (3 reproducible CLI commands comparing ITU-T X.690 `30 82...` X.509 DER vs 3GPP TS 38.331 `CG-ConfigInfo` ASN.1 UPER).
+
 ## 1. 5GMM Registration Reject (raw hex or Wireshark hex dump)
 
 Clean hexadecimal PDU:
